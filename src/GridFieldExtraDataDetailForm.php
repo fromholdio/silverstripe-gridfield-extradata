@@ -8,8 +8,8 @@ use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\GridField\GridFieldDetailForm;
 use SilverStripe\Forms\GridField\GridFieldDetailForm_ItemRequest;
+use SilverStripe\Model\List\SS_List;
 use SilverStripe\ORM\DataObject;
-use SilverStripe\ORM\Filterable;
 
 class GridFieldExtraDataDetailForm extends GridFieldDetailForm
 {
@@ -98,7 +98,7 @@ class GridFieldExtraDataDetailForm extends GridFieldDetailForm
     {
         /** @var DataObject $record */
         if (is_numeric($request->param('ID'))) {
-            /** @var Filterable $dataList */
+            /** @var SS_List $dataList */
             $dataList = $gridField->getList();
             $record = $dataList->byID($request->param('ID'));
         } else {
